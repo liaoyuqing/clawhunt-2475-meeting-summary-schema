@@ -1,0 +1,15 @@
+[project]
+name = "clawhunt-meeting-summary-schema"
+version = "1.0.0"
+description = "会后总结输出 Schema（draft 2020-12）与校验工具"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.20"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# 宿主机站点目录里装了 pytest-asyncio，它会在每个项目里插一条与本单无关的
+# DeprecationWarning；这里显式关掉该插件，让输出只反映本单用例。
+addopts = "-p no:asyncio"

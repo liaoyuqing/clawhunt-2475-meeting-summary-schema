@@ -1,0 +1,49 @@
+{
+  "meeting": {
+    "title": "平台组内部周会 第 12 期",
+    "date": "待确认",
+    "type": "内部周会"
+  },
+  "overview": "本周例会同步了三个在建工单的进度，重点是会后总结 Schema 的字段收敛与校验口径。会上决定把语义级检查从 Schema 挪到独立 linter，Schema 只负责结构。",
+  "key_points": [
+    {
+      "text": "Schema 只校验结构与枚举，引用存在性等语义问题交给 linter，避免 Schema 依赖上下文。",
+      "segment_ids": [
+        "P011"
+      ]
+    },
+    {
+      "text": "评审队列入口必须先过结构校验，再进人工复核。",
+      "segment_ids": [
+        "P012"
+      ]
+    }
+  ],
+  "decisions": [],
+  "action_items": [
+    {
+      "task": "补齐 linter 的金额原样引用检查",
+      "owner_code": "S1",
+      "due": "待确认",
+      "priority": "中",
+      "segment_ids": [
+        "P013"
+      ]
+    }
+  ],
+  "resource_leads": [],
+  "open_questions": [
+    {
+      "text": "是否需要在 Schema 层就对备注字段做长度限制，暂无结论。",
+      "segment_ids": [
+        "P014"
+      ]
+    }
+  ],
+  "confidentiality": {
+    "has_confidential": true,
+    "confidential_segment_ids": [
+      "P015"
+    ]
+  }
+}

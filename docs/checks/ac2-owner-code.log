@@ -1,0 +1,9 @@
+AC2 owner_code 为中文姓名形态的样例校验失败
+sample=invalid/02-owner-code-chinese-name.json
+owner_code=周明远
+error_path=/action_items/0/owner_code
+validators=oneOf
+message='周明远' is not valid under any of the given schemas
+declared_path=/action_items/0/owner_code declared_validator=oneOf
+total_errors=1
+RESULT=PASS

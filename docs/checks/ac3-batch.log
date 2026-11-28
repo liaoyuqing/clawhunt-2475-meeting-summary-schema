@@ -1,0 +1,15 @@
+AC3 5 份合法样例全部通过、5 份非法样例全部失败
+valid 01-customer-visit.json -> PASS
+valid 02-internal-weekly.json -> PASS
+valid 03-resource-matching.json -> PASS
+valid 04-investment-talk.json -> PASS
+valid 05-misc-minimal.json -> PASS
+invalid 01-action-item-missing-segment-ids.json -> FAIL(expected) path=/action_items/0 validator=required declared=/action_items/0/required match=True
+invalid 02-owner-code-chinese-name.json -> FAIL(expected) path=/action_items/0/owner_code validator=oneOf declared=/action_items/0/owner_code/oneOf match=True
+invalid 03-segment-id-pattern.json -> FAIL(expected) path=/key_points/1/segment_ids/0 validator=pattern declared=/key_points/1/segment_ids/0/pattern match=True
+invalid 04-overview-too-long.json -> FAIL(expected) path=/overview validator=maxLength declared=/overview/maxLength match=True
+invalid 05-confidential-flag-mismatch.json -> FAIL(expected) path=/confidentiality/confidential_segment_ids validator=maxItems declared=/confidentiality/confidential_segment_ids/maxItems match=True
+valid_total=5 valid_passed=5
+invalid_total=5 invalid_failed=5
+expected==actual rows_checked=5 mismatches=0
+RESULT=PASS

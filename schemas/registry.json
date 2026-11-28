@@ -1,0 +1,25 @@
+{
+  "registry_version": "1.0.0",
+  "description": "运营辅助类 Schema 注册表。schema_id 全局唯一，path 相对仓库根，status 取值 draft / active / deprecated。",
+  "schemas": [
+    {
+      "schema_id": "ops.meeting_summary",
+      "version": "1.0.0",
+      "path": "schemas/ops/meeting_summary.v1.json",
+      "draft": "2020-12",
+      "status": "active",
+      "owner_ticket": "S5-OPS-032",
+      "module": "运营辅助（方案、文案、会后总结）",
+      "consumers": [
+        "S5-GW 模型网关",
+        "AI 复核队列"
+      ],
+      "produced_by": "S5-GW 模型网关（入队后由模型产出，结构校验在入队前完成）",
+      "system_fields": [
+        "speaker_legend",
+        "lint_issues"
+      ],
+      "notes": "校验通过的内容只进复核队列，不得直接对外发送；纪要中的金额只做原样引用，模型不做金额计算。"
+    }
+  ]
+}

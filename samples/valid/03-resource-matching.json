@@ -1,0 +1,70 @@
+{
+  "meeting": {
+    "title": "汇川供应链 资源对接洽谈",
+    "date": "2026-11-18",
+    "type": "资源对接"
+  },
+  "overview": "汇川供应链带来两家意向会员企业的仓储与物流需求，双方讨论了线索分派规则与跟进时效，约定按线索类型分别进入两个跟进队列。",
+  "key_points": [
+    {
+      "text": "对方可提供华东区域常温仓配资源，最小起订量为每月 20 托盘。",
+      "segment_ids": [
+        "P021"
+      ]
+    },
+    {
+      "text": "意向会员企业需要冷链零担能力，覆盖长三角 12 个城市。",
+      "segment_ids": [
+        "P022"
+      ]
+    },
+    {
+      "text": "线索分派按需求与供给两类分别进入对应队列，48 小时内首次跟进。",
+      "segment_ids": [
+        "P023"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "text": "两类线索采用同一份结构化字段，仅以线索方向字段区分。",
+      "segment_ids": [
+        "P023"
+      ]
+    }
+  ],
+  "action_items": [
+    {
+      "task": "建立需求侧与供给侧两个跟进队列并配置提醒",
+      "owner_code": "S2",
+      "due": "2026-11-30",
+      "priority": "高",
+      "segment_ids": [
+        "P023"
+      ]
+    }
+  ],
+  "resource_leads": [
+    {
+      "kind": "供给",
+      "description": "华东区域常温仓配，每月 20 托盘起订。",
+      "speaker_code": "S5",
+      "segment_ids": [
+        "P021"
+      ]
+    },
+    {
+      "kind": "需求",
+      "description": "长三角 12 城冷链零担，需按周配载。",
+      "speaker_code": "S6",
+      "segment_ids": [
+        "P022"
+      ]
+    }
+  ],
+  "open_questions": [],
+  "confidentiality": {
+    "has_confidential": false,
+    "confidential_segment_ids": []
+  }
+}

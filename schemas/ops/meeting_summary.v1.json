@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:clawhunt:schema:ops:meeting_summary:1.0.0",
+  "title": "会后总结输出 v1（meeting summary v1）",
+  "description": "会后总结的结构化输出契约，draft 2020-12。由模型网关入队后产出，供 AI 复核队列消费；校验通过的内容只进复核队列，不得直接对外发送。speaker_legend 由系统在入队前写入，lint_issues 由校验器回填，二者模型均不输出，故不列入 required。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meeting",
+    "overview",
+    "key_points",
+    "decisions",
+    "action_items",
+    "resource_leads",
+    "open_questions",
+    "confidentiality"
+  ],
+  "properties": {
+    "meeting": {
+      "type": "object",
+      "description": "会议基本信息。",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "date",
+        "type"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "会议标题，虚构会议名称。",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "date": {
+          "description": "会议日期；无法确定时写固定中文串「待确认」。",
+          "$ref": "#/$defs/dateOrPending"
+        },
+        "type": {
+          "description": "会议类型枚举。",
+          "enum": [
+            "客户拜访",
+            "内部周会",
+            "资源对接",
+            "招商洽谈",
+            "其他"
+          ]
+        }
+      }
+    },
+    "overview": {
+      "type": "string",
+      "description": "整场会议摘要，上限 300 字。",
+      "maxLength": 300
+    },
+    "key_points": {
+      "type": "array",
+      "description": "关键要点，至少 1 条。",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "segment_ids"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "要点正文，上限 120 字。",
+            "maxLength": 120
+          },
+          "segment_ids": {
+            "$ref": "#/$defs/segmentIds"
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "description": "已形成的决议，可为空数组。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "segment_ids"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "决议正文，上限 200 字。",
+            "maxLength": 200
+          },
+          "segment_ids": {
+            "$ref": "#/$defs/segmentIds"
+          }
+        }
+      }
+    },
+    "action_items": {
+      "type": "array",
+      "description": "行动项，可为空数组。segment_ids 为必填项，缺失即校验失败。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task",
+          "owner_code",
+          "due",
+          "priority",
+          "segment_ids"
+        ],
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "待办内容，上限 80 字。",
+            "maxLength": 80
+          },
+          "owner_code": {
+            "description": "责任人代号，形态为 S 加数字（如 S1）；尚未指派时写固定中文串「待确认」。不得写真实姓名。",
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^S[0-9]+$"
+              },
+              {
+                "const": "待确认"
+              }
+            ]
+          },
+          "due": {
+            "description": "截止日期；未定则写「待确认」。",
+            "$ref": "#/$defs/dateOrPending"
+          },
+          "priority": {
+            "description": "优先级枚举。",
+            "enum": [
+              "高",
+              "中",
+              "低"
+            ]
+          },
+          "segment_ids": {
+            "$ref": "#/$defs/segmentIds"
+          }
+        }
+      }
+    },
+    "resource_leads": {
+      "type": "array",
+      "description": "对接线索：需求侧与供给侧的机会，可为空数组。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "description",
+          "speaker_code",
+          "segment_ids"
+        ],
+        "properties": {
+          "kind": {
+            "description": "线索方向枚举：需求表示对方有需求，供给表示对方能提供资源。",
+            "enum": [
+              "需求",
+              "供给"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "线索描述，上限 120 字。",
+            "maxLength": 120
+          },
+          "speaker_code": {
+            "type": "string",
+            "description": "提出该线索的说话人代号，形态为 S 加数字。",
+            "pattern": "^S[0-9]+$"
+          },
+          "segment_ids": {
+            "$ref": "#/$defs/segmentIds"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "description": "未决问题，可为空数组。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "segment_ids"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "问题正文，上限 200 字。",
+            "maxLength": 200
+          },
+          "segment_ids": {
+            "$ref": "#/$defs/segmentIds"
+          }
+        }
+      }
+    },
+    "confidentiality": {
+      "type": "object",
+      "description": "保密标记。has_confidential 为 false 时 confidential_segment_ids 必须为空数组。",
+      "additionalProperties": false,
+      "required": [
+        "has_confidential",
+        "confidential_segment_ids"
+      ],
+      "properties": {
+        "has_confidential": {
+          "type": "boolean"
+        },
+        "confidential_segment_ids": {
+          "description": "涉密片段编号列表；无涉密内容时为空数组。",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^P[0-9]{3}$"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "has_confidential": {
+                "const": false
+              }
+            },
+            "required": [
+              "has_confidential"
+            ]
+          },
+          "then": {
+            "properties": {
+              "confidential_segment_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "speaker_legend": {
+      "type": "object",
+      "description": "说话人代号与姓名对照表。由系统在入队前写入，模型不输出，故不列入 required。",
+      "propertyNames": {
+        "pattern": "^S[0-9]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "lint_issues": {
+      "type": "array",
+      "description": "校验器回填的业务级 lint 结果，模型不输出，故不列入 required。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "path",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "segmentIds": {
+      "type": "array",
+      "description": "溯源片段编号，至少 1 项，形态为 P 加三位数字。",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^P[0-9]{3}$"
+      }
+    },
+    "dateOrPending": {
+      "description": "ISO 8601 date（YYYY-MM-DD），或固定中文串「待确认」。date 分支带形态 pattern，使两个分支在结构上互斥，oneOf 不产生歧义。",
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        {
+          "const": "待确认"
+        }
+      ]
+    }
+  }
+}

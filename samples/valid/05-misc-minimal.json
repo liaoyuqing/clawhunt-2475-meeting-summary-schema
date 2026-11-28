@@ -1,0 +1,24 @@
+{
+  "meeting": {
+    "title": "临时沟通：官网改版排期",
+    "date": "2026-11-24",
+    "type": "其他"
+  },
+  "overview": "临时沟通官网改版的排期冲突，结论是本期只调整首页首屏，其余页面顺延到下一迭代。",
+  "key_points": [
+    {
+      "text": "本期只做首页首屏的文案与图片替换，不涉及信息架构调整。",
+      "segment_ids": [
+        "P041"
+      ]
+    }
+  ],
+  "decisions": [],
+  "action_items": [],
+  "resource_leads": [],
+  "open_questions": [],
+  "confidentiality": {
+    "has_confidential": false,
+    "confidential_segment_ids": []
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "meeting": {
+    "title": "星岚科技 会员权益对接第一次沟通",
+    "date": "2026-11-12",
+    "type": "客户拜访"
+  },
+  "overview": "星岚科技希望把企业会员权益接入会员空间平台，双方就接入范围、结算口径与试点时间交换了意见。对方明确由技术负责人牵头，先做两家门店的试点，再评估全量接入。本次未涉及合同条款。",
+  "key_points": [
+    {
+      "text": "对方现有会员数据存放在自建系统，愿以只读接口方式提供会员等级与积分两个字段。",
+      "segment_ids": [
+        "P001",
+        "P002"
+      ]
+    },
+    {
+      "text": "试点选在城南与滨江两家门店，覆盖约 3000 名会员。",
+      "segment_ids": [
+        "P003"
+      ]
+    },
+    {
+      "text": "对方要求所有对接数据不出私有云，不接受任何境外中转。",
+      "segment_ids": [
+        "P004"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "text": "先以只读接口接入会员等级与积分，试点期不做双向同步。",
+      "segment_ids": [
+        "P002",
+        "P005"
+      ]
+    }
+  ],
+  "action_items": [
+    {
+      "task": "输出只读接口字段清单与字段口径说明",
+      "owner_code": "S1",
+      "due": "2026-11-20",
+      "priority": "高",
+      "segment_ids": [
+        "P002"
+      ]
+    },
+    {
+      "task": "与对方确认两家试点门店的会员数量基线",
+      "owner_code": "S2",
+      "due": "2026-11-25",
+      "priority": "中",
+      "segment_ids": [
+        "P003"
+      ]
+    },
+    {
+      "task": "整理数据不出私有云的部署约束清单",
+      "owner_code": "待确认",
+      "due": "待确认",
+      "priority": "低",
+      "segment_ids": [
+        "P004"
+      ]
+    }
+  ],
+  "resource_leads": [
+    {
+      "kind": "需求",
+      "description": "希望平台提供会员等级与积分的实时查询能力，用于门店核销。",
+      "speaker_code": "S3",
+      "segment_ids": [
+        "P002"
+      ]
+    },
+    {
+      "kind": "供给",
+      "description": "对方可提供两家门店的场地用于试点期联合活动。",
+      "speaker_code": "S4",
+      "segment_ids": [
+        "P006"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "text": "试点期结束后按门店数还是按会员数计费，双方尚未统一口径。",
+      "segment_ids": [
+        "P005"
+      ]
+    },
+    {
+      "text": "会员等级字段的口径以对方 CRM 为准还是以平台为准，需要二次确认。",
+      "segment_ids": [
+        "P001"
+      ]
+    }
+  ],
+  "confidentiality": {
+    "has_confidential": false,
+    "confidential_segment_ids": [
+      "P004"
+    ]
+  }
+}

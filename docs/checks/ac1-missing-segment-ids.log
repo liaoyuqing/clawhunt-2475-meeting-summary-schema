@@ -1,0 +1,11 @@
+AC1 action_items 中缺少 segment_ids 的样例校验失败
+sample=invalid/01-action-item-missing-segment-ids.json
+document.action_items[0] keys=['due', 'owner_code', 'priority', 'task']
+error_path=/action_items/0
+validator=required
+message='segment_ids' is a required property
+declared_path=/action_items/0 declared_validator=required
+match=True
+total_errors=1
+valid_document=False
+RESULT=PASS

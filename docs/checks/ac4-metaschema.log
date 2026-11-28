@@ -1,0 +1,9 @@
+AC4 Schema 通过 draft 2020-12 元模式校验
+check_schema=PASS
+validator=Draft202012Validator
+schema_draft=https://json-schema.org/draft/2020-12/schema
+schema_id=urn:clawhunt:schema:ops:meeting_summary:1.0.0
+top_level_properties=10
+required=meeting,overview,key_points,decisions,action_items,resource_leads,open_questions,confidentiality
+defs=dateOrPending,segmentIds
+RESULT=PASS

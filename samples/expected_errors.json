@@ -1,0 +1,31 @@
+{
+  "description": "每份非法样例的期望失败点：JSON Pointer 路径 + 命中的校验关键字。测试逐份比对实际首个错误（按路径排序）是否与声明一致。",
+  "samples": {
+    "invalid/01-action-item-missing-segment-ids.json": {
+      "json_path": "/action_items/0",
+      "validator": "required",
+      "missing_property": "segment_ids",
+      "note": "行动项缺少 segment_ids"
+    },
+    "invalid/02-owner-code-chinese-name.json": {
+      "json_path": "/action_items/0/owner_code",
+      "validator": "oneOf",
+      "note": "owner_code 写成真实姓名形态（中文姓名）"
+    },
+    "invalid/03-segment-id-pattern.json": {
+      "json_path": "/key_points/1/segment_ids/0",
+      "validator": "pattern",
+      "note": "片段编号不足三位数字"
+    },
+    "invalid/04-overview-too-long.json": {
+      "json_path": "/overview",
+      "validator": "maxLength",
+      "note": "摘要 301 字，超出 300 字上限"
+    },
+    "invalid/05-confidential-flag-mismatch.json": {
+      "json_path": "/confidentiality/confidential_segment_ids",
+      "validator": "maxItems",
+      "note": "has_confidential 为 false 却登记了涉密片段"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_note": "顶层可选字段 speaker_legend 的示例。该字段由系统在入队前写入，模型不输出，因此不在 required 内。",
+  "speaker_legend": {
+    "S1": "平台组 产品负责人",
+    "S2": "平台组 交付负责人",
+    "S3": "招商一组",
+    "S4": "运营支持组"
+  },
+  "lint_issues": [
+    {
+      "code": "OWNER_CODE_LOOKS_LIKE_NAME",
+      "path": "/action_items/0/owner_code",
+      "message": "责任人代号形似中文姓名，应改为 S 加数字的代号"
+    }
+  ]
+}

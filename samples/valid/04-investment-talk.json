@@ -1,0 +1,78 @@
+{
+  "meeting": {
+    "title": "青禾数字 招商洽谈",
+    "date": "2026-11-21",
+    "type": "招商洽谈"
+  },
+  "overview": "青禾数字有意成为平台服务商会员，双方就入驻材料、服务清单与首年费用区间交换意见。对方对费用明细的颗粒度提出了具体要求，会上未做任何金额测算。",
+  "key_points": [
+    {
+      "text": "对方希望入驻后能直接承接平台内的数字化改造需求。",
+      "segment_ids": [
+        "P031"
+      ]
+    },
+    {
+      "text": "费用明细要求按服务项拆分，不接受打包报价。",
+      "segment_ids": [
+        "P032"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "text": "入驻材料先按标准模板提交，缺项由招商同事跟进补齐。",
+      "segment_ids": [
+        "P033"
+      ]
+    }
+  ],
+  "action_items": [
+    {
+      "task": "发送服务商入驻材料模板与填写说明",
+      "owner_code": "S3",
+      "due": "2026-11-27",
+      "priority": "高",
+      "segment_ids": [
+        "P033"
+      ]
+    },
+    {
+      "task": "整理费用明细拆分口径样例",
+      "owner_code": "S4",
+      "due": "2026-12-05",
+      "priority": "中",
+      "segment_ids": [
+        "P032"
+      ]
+    }
+  ],
+  "resource_leads": [
+    {
+      "kind": "需求",
+      "description": "需要平台提供会员企业的数字化改造需求清单。",
+      "speaker_code": "S7",
+      "segment_ids": [
+        "P031"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "text": "首年费用区间是否按服务项数量分档，对方内部仍需走审批。",
+      "segment_ids": [
+        "P034"
+      ]
+    }
+  ],
+  "confidentiality": {
+    "has_confidential": false,
+    "confidential_segment_ids": []
+  },
+  "speaker_legend": {
+    "S3": "招商一组",
+    "S4": "运营支持组",
+    "S7": "青禾数字 商务联系人"
+  },
+  "lint_issues": []
+}
